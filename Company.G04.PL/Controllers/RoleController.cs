@@ -89,7 +89,7 @@ namespace Company.G04.PL.Controllers
         [HttpGet]
         public async Task<IActionResult> Details(string? id, string viewName = "Details")
         {
-            if (id is null) return BadRequest("Invalid Id");//400
+            if (id is null) return BadRequest("Invalid Id");///400
 
             var role = await _roleManager.FindByIdAsync(id);
             if (role is null) return NotFound(new { StatusCode = 404, Message = $"role With Id :{id} is not found" });
